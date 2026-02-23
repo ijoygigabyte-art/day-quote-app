@@ -1,0 +1,208 @@
+/* app/globals.css */
+/* GEMINI 3.0 — Design token system. All colors/fonts defined here. */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@700;800&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --bg: #08060F;
+  --surface: #0F0B1A;
+  --surface-2: #151025;
+  --border: #1E1830;
+  --border-hi: rgba(167, 139, 250, 0.15);
+  --text-dim: #334155;
+  --text: #64748B;
+  --text-body: #94A3B8;
+  --text-hi: #F8FAFC;
+
+  --yellow: #FBBF24;
+  --yellow-bg: rgba(251, 191, 36, 0.06);
+  --blue: #38BDF8;
+  --blue-bg: rgba(56, 189, 248, 0.06);
+  --purple: #A78BFA;
+  --green: #34D399;
+
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-disp: 'Syne', sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  font-family: var(--font-mono);
+  color: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Layout ── */
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vw, 80px) 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+/* ── Day number ── */
+.day-number {
+  font-family: var(--font-disp);
+  font-weight: 800;
+  font-size: clamp(72px, 18vw, 128px);
+  line-height: 0.9;
+  letter-spacing: -4px;
+  color: var(--text-hi);
+  margin-bottom: 4px;
+}
+
+.day-number span {
+  color: var(--yellow);
+}
+
+/* ── Day name ── */
+.day-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  margin-bottom: 48px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Quote card ── */
+.quote-card {
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  animation: fadeUp 0.5s ease both;
+}
+
+.quote-text {
+  font-size: clamp(15px, 2.5vw, 18px);
+  color: var(--text-hi);
+  line-height: 1.7;
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 14px;
+  letter-spacing: 0.2px;
+}
+
+.quote-author {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--yellow);
+  text-transform: uppercase;
+}
+
+.quote-author::before {
+  content: '— ';
+}
+
+/* ── Refresh button ── */
+.refresh-btn {
+  margin-top: 24px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+  text-transform: uppercase;
+}
+
+.refresh-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-bg);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Loading skeleton ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 4px;
+}
+
+.skeleton-text {
+  height: 18px;
+  width: 85%;
+  margin-bottom: 10px;
+}
+
+.skeleton-text2 {
+  height: 18px;
+  width: 60%;
+  margin-bottom: 20px;
+}
+
+.skeleton-name {
+  height: 11px;
+  width: 120px;
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 60px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+}
+
+/* ── Animations ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
